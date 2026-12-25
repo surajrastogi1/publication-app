@@ -3,7 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.db.database import get_db
-from app.routers import auth,publications,distributors,series,documents,purchase_invoices,sales_invoices
+from app.routers import auth,publications,distributors,series,documents,purchase_invoices,sales_invoices,ledgers,reports
 
 app = FastAPI(title=settings.APP_NAME)
 
@@ -14,6 +14,8 @@ app.include_router(series.router)
 app.include_router(documents.router)
 app.include_router(purchase_invoices.router)
 app.include_router(sales_invoices.router)
+app.include_router(ledgers.router)
+app.include_router(reports.router)
 
 
 @app.get("/health", tags=["Health"])
